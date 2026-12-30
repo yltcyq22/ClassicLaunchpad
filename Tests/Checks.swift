@@ -2,6 +2,7 @@ import AppKit
 
 enum Checks {
     static func run() {
+        do { try systemIcon() } catch { print("FAILED icon test",error); exit(1) }
         let fm = FileManager.default
         let folder = URL(fileURLWithPath:fm.currentDirectoryPath).appendingPathComponent("snapshots")
         try! fm.createDirectory(at:folder,withIntermediateDirectories:true)

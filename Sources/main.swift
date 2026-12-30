@@ -130,7 +130,9 @@ final class Controller: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ note:Notification) {
-        #if TEST_BUILD
+        #if !TEST_BUILD
+        SystemAppIcon.configure()
+        #else
         if CommandLine.arguments.contains("--checks") {
             Checks.run()
             return

@@ -25,6 +25,20 @@ ClassicLaunchpad is an independent launcher built with Swift and AppKit. Click a
 
 Installation leaves the built-in Apps launcher and your Dock shortcuts in place. The release is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. Check the download source and checksum, then consult [Apple’s guidance](https://support.apple.com/en-us/102445) or build from source.
 
+## 首次启动时的图标 · First-launch icon
+
+安装窗口和下载包使用项目自己的九宫格图标。把「启动台」拖到系统或个人的「应用程序」文件夹，打开一次，再拖到 Dock。首次启动时，启动台从这台 Mac 的系统「App」读取图标，并在有写入权限时通过访达保存为启动台的自定义图标。整个过程在本机完成。找不到系统应用时会保留备用图标，已有的自定义图标也会保留。
+
+The DMG uses the project's own grid icon. Drag **启动台** into `/Applications` or `~/Applications`, open it once, then pin it to the Dock. On first launch, the app reads the built-in Apps icon from your Mac. If the installation is writable, Finder saves it as a custom icon. This happens locally. Existing custom icons are preserved, and the bundled grid remains available if the system app is missing.
+
+如需恢复九宫格，在访达里选中已安装的启动台，按 ⌘I，选中左上角的小图标后按 Delete。若 Dock 还显示旧图标，可移除该快捷方式后重新拖入。系统可能对自定义图标的高光和颜色做细微调整。
+
+To restore the grid for this installation, select the app in Finder, press ⌘I, select the small icon at the top left and press Delete. If the Dock still shows a cached icon, remove the shortcut and pin the app again. The system may render custom icons with slightly different highlights or colors.
+
+**校验 · Verification**<br>
+下载包未包含 Apple 的图标文件。首次启动前可对应用执行严格签名校验。访达保存自定义图标后会添加文件属性，严格模式可能报告 Finder 信息或资源分支，已签名的 `Contents` 内容保持原样。<br>
+No Apple icon files are included in the download. Perform strict signature checks before first launch. Finder adds metadata when it saves the custom icon, so strict verification may report Finder information or a resource fork afterward. The signed `Contents` directory is unchanged. [Apple QA1940](https://developer.apple.com/library/archive/qa/qa1940/_index.html)
+
 ## 操作 · Controls
 
 | 操作 | 中文 | English |
